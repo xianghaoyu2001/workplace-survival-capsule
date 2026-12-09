@@ -4,6 +4,23 @@
 
 当前版本适合原型演示、流程验证和研究数据采集。报告输出是情境行为观察反馈，不应单独用于招聘、晋升、淘汰、绩效处罚等高风险人事决策。
 
+## 界面预览
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/01-home.jpg" alt="首页" /><br /><sub>首页：五个内置评估情境</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/02-scenarios.jpg" alt="情境选择" /><br /><sub>情境选择：任务卡与轮次说明</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/05-chat.jpg" alt="多智能体对话" /><br /><sub>多智能体对话：上级 / 同级 / 下级角色动态追问</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/03-report.jpg" alt="观察报告" /><br /><sub>观察报告：八维雷达图、维度得分与证据覆盖</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/screenshots/04-admin.jpg" alt="管理后台" /><br /><sub>管理后台：仪表盘、场景配置、提示词与会话回放</sub></td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
 ## 功能概览
 
 - 五个内置评估情境：项目交付危机（周三下午的会议室）、客诉危机（8号桌的客人）、服务事故（零点大促的故障工单）、管理接盘（接手的第三周）、新人需求对接（入职第一周的需求对接）。
