@@ -149,7 +149,9 @@ export function ChatPage() {
   }, [sessionId]);
 
   const currentRound = detail?.session.round ?? 0;
-  const isUserTurn = !sending && !reportGenerating && detail?.session.status === "running";
+  const lastSavedAnswer=messages.filter(m=>["user","agent","system"].includes(m.senderType)).at(-1);
+  const canResume=!!detail?.scenario.assessmentVersion && detail.session.status==="running" && lastSavedAnswer?.senderType==="user" && lastSavedAnswer.roundIndex===detail.session.round;
+  const isUserTurn = !sending && !reportGenerating && !canResume && !error && detail?.session.status === "running";
   const timeWarning = timeRemaining <= WARNING_THRESHOLD && isUserTurn;
 
   // Timer: countdown + timeout handled from a fixed deadline so refreshes and tab throttling do not break it.
@@ -219,7 +221,13 @@ export function ChatPage() {
   }, []);
 
   const maxRound = scenario?.maxRound ?? DEFAULT_MAX_ROUND;
-  const statusText = detail?.session.status === "finished" ? "评估已结束" : sending ? "对方正在组织回复" : "评估进行中";
+  const statusText =
+    detail?.session.status === "finished" ? "评估已结束"
+      : detail?.session.status === "abandoned" ? "评估已中断"
+        : detail?.session.status === "scoring" ? "评分进行中"
+          : sending ? "对方正在组织回复"
+            : "评估进行中";
+  const roundPercent = Math.min(100, Math.round((currentRound / maxRound) * 100));
   const presentation = getScenarioPresentation(scenario);
   const reportProgressPercent = clampProgressPercent(reportProgress?.percent);
   const reportProgressNow = useMemo(() => Date.now(), [reportProgressTick, reportProgress?.receivedAt]);
@@ -493,11 +501,12 @@ export function ChatPage() {
     }
   }
 
+
   return (
     <main className="wrap chat-wrap">
       {timeWarning ? <div className="time-warning-overlay" /> : null}
       <header className="scene-head">
-        <div>
+        <div className="scene-head-main">
           <h2 className="h2">{scenario?.title ?? "评估会话"}</h2>
           <div className="sub">
             <span className="live-dot" />
@@ -505,9 +514,19 @@ export function ChatPage() {
           </div>
         </div>
         <span className="kicker">Assessment · Live</span>
+        <div className="round-track" aria-hidden="true">
+          <div className="fill" style={{ width: `${roundPercent}%` }} />
+        </div>
       </header>
 
       <div className="thread" aria-live="polite">
+        {detail && detail.session.status === "abandoned" ? (
+          <div className="glass" role="status" style={{ padding: 18 }}>
+            <p>本次评估因长时间未作答已中断，对话记录已保留。</p>
+            <p className="small muted">如需重新评估，请返回“评估情境”页重新开始；中断的会话不再继续计分。</p>
+            <Link className="btn" to="/scenarios">返回评估情境</Link>
+          </div>
+        ) : null}
         {visibleMessages.map((message, index) => (
           <div
             key={message.id}
@@ -520,6 +539,11 @@ export function ChatPage() {
       </div>
 
       <AgentRunStrip trace={agentTrace} active={sending || reportGenerating} />
+
+      {canResume && !error && !sending && !reportGenerating ? <div className="glass" role="status" style={{padding:16}}>
+        <p>上一条回答已保存，处理尚未完成，无需重新作答。</p>
+        <button type="button" className="btn btn-ghost" onClick={()=>void handleSubmit(lastSavedAnswer!.content,{appendUserMessage:false})}>继续处理上一条回答</button>
+      </div> : null}
 
       {error ? (
         <div className="error-box" role="alert">
@@ -563,7 +587,7 @@ export function ChatPage() {
         </Link>
       ) : (
         <MessageInput
-          disabled={sending || reportGenerating || !detail}
+          disabled={sending || reportGenerating || !detail || canResume || !!error}
           onSubmit={handleSubmit}
           timeRemaining={isUserTurn ? timeRemaining : TURN_TIME_LIMIT}
           timeWarning={timeWarning}

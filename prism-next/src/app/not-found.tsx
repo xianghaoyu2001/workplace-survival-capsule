@@ -1,0 +1,3 @@
+import { TransitionLink as Link } from "@/components/transition-link";
+import { Button } from "@/components/ui/button";
+export default function NotFound(){return <div className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-8 text-center"><p className="font-mono text-[10px] tracking-widest text-slate-500">MACST / 404</p><h1 className="mt-6 text-2xl font-normal">这个工作切面暂未找到。</h1><p className="mt-4 text-[12px] text-slate-500">回到情境选择，探索已有的四套任务。</p><Button asChild variant="outline" className="mt-8 text-[11px] font-normal"><Link href="/scenarios">返回情境选择</Link></Button></div>;}

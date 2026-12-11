@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MACST · 应用设置</title>
+  <link rel="stylesheet" href="./settings.css">
+  <script src="./settings.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><span>MACST</span><h1>应用设置</h1></header>
+    <form>
+      <fieldset>
+        <legend>启动模式</legend>
+        <label class="choice">
+          <input type="radio" name="mode" value="offline" checked>
+          <span><strong>离线演示</strong><small>断网可体验作答流程，并可从「演示」菜单查看模拟报告。</small></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="mode" value="real">
+          <span><strong>联网测评</strong><small>使用 DeepSeek Flash，需联网及有效的 API 账户。</small></span>
+        </label>
+      </fieldset>
+      <label for="key">DeepSeek API Key</label>
+      <input type="password" id="key" autocomplete="off" maxlength="512" spellcheck="false" placeholder="填写自己的密钥">
+      <label class="clear" id="key-actions" hidden><input type="checkbox" id="clear"> 移除此账户保存的密钥</label>
+      <section class="admin">
+        <div><strong>管理端口令</strong><small>复制本机口令，粘贴到管理端登录页。</small></div>
+        <button type="button" id="copy">复制口令</button>
+      </section>
+      <footer>
+        <p id="status" role="status"></p>
+        <button type="button" id="restart" hidden>重启以应用</button>
+        <button type="submit" class="primary">保存设置</button>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>

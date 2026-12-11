@@ -1,0 +1,30 @@
+:root {
+  color-scheme: dark;
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #e8effa;
+  background: #101722;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { margin: auto; padding: 23px 28px 19px; max-width: 620px; }
+header { display: flex; align-items: center; gap: 14px; padding-bottom: 13px; border-bottom: 1px solid #2a3546; }
+header span { font-weight: 700; letter-spacing: .14em; color: #b8d5f3; }
+h1 { margin: 0; font-size: 21px; font-weight: 600; }
+fieldset { border: 0; margin: 16px 0 12px; padding: 0; display: grid; gap: 6px; }
+legend { padding: 0; margin-bottom: 6px; }
+.choice { display: flex; gap: 9px; align-items: start; padding: 8px 10px; border: 1px solid #303d50; border-radius: 7px; cursor: pointer; }
+.choice:has(:checked) { border-color: #74a6d1; background: #182940; }
+small { display: block; color: #a7b9d0; font-size: 12px; }
+input { accent-color: #9bc7f5; }
+input[type=password] { display: block; width: 100%; padding: 7px 9px; margin: 5px 0; font: inherit; color: inherit; border: 1px solid #42526a; border-radius: 6px; background: #0c1420; }
+.clear { display: block; color: #a7b9d0; font-size: 12px; }
+.admin { border-top: 1px solid #2a3546; border-bottom: 1px solid #2a3546; margin-top: 12px; padding: 11px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+footer { display: flex; align-items: center; justify-content: end; gap: 7px; margin-top: 11px; }
+footer p { flex: 1; margin: 0; color: #aec5e1; font-size: 12px; }
+footer p.error { color: #ffafb5; }
+button { color: inherit; cursor: pointer; font: inherit; white-space: nowrap; padding: 6px 11px; background: #202d40; border: 1px solid #475d79; border-radius: 6px; }
+button:hover { background: #2a3c55; }
+.primary { background: #bad6f2; color: #101c2d; border-color: #bad6f2; font-weight: 600; }
+.primary:hover { background: #d6e8fb; }
+:focus-visible { outline: 2px solid #94c6fc; outline-offset: 2px; }
