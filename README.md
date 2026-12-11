@@ -1,8 +1,15 @@
-# 基于LLM Multi-Agent的职场情境能力评估系统
+# MACST 多智能体岗位胜任力情境测验
 
-基于LLM Multi-Agent的职场情境能力评估系统是一个职场情境行为观察与反馈原型。用户在高压职场场景中与多名角色对话，系统通过规则门控、追问调度、证据覆盖跟踪和 Judge Agent 多次采样，生成可追溯的行为观察报告。
+MACST（Multi-agent Competency Situational Test）让受测者在职场情境中与多名角色对话。系统保留作答原话，生成可复核的行为观察报告，并提供情境配置、岗位权重和测评记录管理。
 
-当前版本适合原型演示、流程验证和研究数据采集。报告输出是情境行为观察反馈，不应单独用于招聘、晋升、淘汰、绩效处罚等高风险人事决策。
+## 当前源码与运行方式
+
+- **网页视觉版**使用 [prism-next](prism-next/) 和 [backend](backend/)。安装、初始化本机数据库和运行步骤见 [项目使用说明](docs/project-sharing.md)。
+- **Windows 桌面版**使用相同的前端和后端，提供应用窗口、全屏演示和八维模拟报告示例。构建步骤和打包源码见 [desktop-windows](desktop-windows/)。
+- **测量版本**为 `ge8-20261016.12`。A、B、C、E 是正式统一八维情境，D 是旧版演示情境。离线模拟用于体验流程，联网测评需配置自己的 API Key。
+- **历史便携包**为先前发布的统一八维 `.12` 网页版。旧版下载见 [2026-10-25 Release](https://github.com/AlisLanner/workplace-survival-capsule/releases/tag/v2026.10.25-ge8.12)。
+
+报告提供情境行为观察和人工复核依据，适用于演示、流程验证及研究。涉及招聘、晋升等高风险人事决策时，报告仅作为人工复核的一项依据。
 
 ## 界面预览
 
@@ -34,7 +41,7 @@
 
 ## 应用场景与目标用户
 
-MAAT 的情境按适用对象设计（详见 `docs/应用场景与目标用户.md`）：
+MACST 的情境按适用对象设计（详见 `docs/应用场景与目标用户.md`）：
 
 1. **校招（应届生 → 执行/专业岗）**：执行层情境「入职第一周的需求对接」——受测者角色与应届生职级一致，观察需求澄清、边界表达、求助担当。
 2. **中层选拔 / 管理者培训**：管理岗情境——「周三下午的会议室」「接手的第三周」（任务推进型，向上对齐、资源协调、团队管理）；「8号桌的客人」「零点大促的故障工单」（现场危机型，一线运营与危机指挥）。选拔直接使用与目标岗位层级一致的情境；培训配套发展建议，支持测评 → 教练面谈 → 复测闭环。
@@ -44,7 +51,7 @@ MAAT 的情境按适用对象设计（详见 `docs/应用场景与目标用户.m
 
 | 模块 | 技术 |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite 6, Recharts |
+| Frontend | Next.js, React 19, TypeScript；旧版保留 Vite 参考实现 |
 | Backend | Node.js, Express, TypeScript, Prisma |
 | Database | SQLite |
 | Tests | Vitest |
@@ -67,7 +74,7 @@ workplace-survival-capsule/
 
 ### Windows 便携版
 
-最新便携压缩包在 [GitHub Releases](https://github.com/xianghaoyu2001/workplace-survival-capsule/releases/latest) 下载。解压后双击 `START.bat`，无需安装 Node.js。默认使用离线 mock，API key 为空，管理密钥在每次启动时临时生成。发布包只包含五个默认场景和八个提示词，不包含本机测评数据。
+历史版本 **[统一八维 v12 Windows 便携版（2026-10-25）](https://github.com/AlisLanner/workplace-survival-capsule/releases/tag/v2026.10.25-ge8.12)** 已发布。**[直接下载完整程序包](https://github.com/AlisLanner/workplace-survival-capsule/releases/download/v2026.10.25-ge8.12/MAAT-Windows-x64-ge8-20261016.12.zip)**（约157 MB），完整解压后双击“启动程序.cmd”，无需另装 Node.js 或 npm；[校验文件](https://github.com/AlisLanner/workplace-survival-capsule/releases/download/v2026.10.25-ge8.12/SHA256SUMS.txt)。包内默认离线模拟，真实测评须在 `app/config.env` 配置自己的 API 密钥并关闭 mock。A/B/C/E 为统一八维新版，D 保留旧版演示；包内数据库为空白，不含维护者的密钥、作答记录或日志。GitHub 的 **Code → Download ZIP** 以及 Release 页的 **Source code** 都是源码，需要自行构建。
 
 源码包含便携启动器和 `scripts/build-portable.cjs`。重新打包前先运行下方构建与测试命令，并将 Windows Node.js 运行时放入 `portable-release/runtime/node.exe`（该二进制不提交到 Git）。执行：
 
@@ -185,7 +192,7 @@ npm run test
 
 ## 研究与文档
 
-`docs/` 下包含架构计划、整改计划、前端规格和 MAAT 心理测量学研究报告。最新整理版报告为：
+`docs/` 下包含架构计划、整改计划、前端规格和 MACST 心理测量学研究报告。最新整理版报告为：
 
 ```text
 docs/MAAT_report_v5.2.docx

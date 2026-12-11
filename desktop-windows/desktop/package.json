@@ -1,0 +1,7 @@
+{
+  "name": "macst-desktop",
+  "productName": "MACST",
+  "version": "13.1.0",
+  "private": true,
+  "main": "main.cjs"
+}
